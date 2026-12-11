@@ -1,0 +1,49 @@
+# Health sources merged into one TV-friendly feed.
+# Set enabled: false to pause a source without deleting it.
+# fallback_image is shown when an item has no picture of its own
+# (most TV display apps look much better with an image on every slide).
+
+output:
+  title: "Health News"
+  description: "Latest health headlines from trusted sources"
+  link: "https://example.github.io/health-feed/"   # change to your published URL
+  max_items: 40            # total items in the merged feed
+  max_per_source: 8        # stops one busy source drowning out the rest
+  max_age_days: 14         # drop anything older than this
+  title_max_chars: 90      # long headlines get trimmed for the screen
+  summary_max_chars: 220   # plain-text summary length
+  require_image: false     # true = skip items that have no image at all
+
+# Items whose title contains any of these words are dropped (case-insensitive).
+# Handy for keeping podcasts, sponsored posts or distressing topics off a waiting-room screen.
+exclude_keywords:
+  - "podcast"
+  - "KFF Health News Minute"
+  - "sponsored"
+
+sources:
+  - name: "NPR Health"
+    url: "https://feeds.npr.org/1128/rss.xml"
+    enabled: true
+
+  - name: "ScienceDaily"
+    url: "https://www.sciencedaily.com/rss/health_medicine.xml"
+    enabled: true
+
+  - name: "KFF Health News"
+    url: "https://kffhealthnews.org/feed/"
+    enabled: true
+
+  - name: "NIH"
+    url: "https://www.nih.gov/news-releases/feed.xml"
+    enabled: true
+
+  - name: "Harvard Health"
+    url: "https://www.health.harvard.edu/authors/harvard-health-publishing-staff/feed/rss"
+    enabled: true
+
+  # WHO's English news feed currently serves 2020 articles with wrong 2026 dates,
+  # so it is off by default. Re-enable if WHO fixes it.
+  - name: "WHO"
+    url: "https://www.who.int/rss-feeds/news-english.xml"
+    enabled: false

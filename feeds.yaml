@@ -6,7 +6,7 @@
 output:
   title: "Health News"
   description: "Latest health headlines from trusted sources"
-  link: "https://example.github.io/health-feed/"   # change to your published URL
+  link: "https://phatheonp.github.io/health-feed/"
   max_items: 40            # total items in the merged feed
   max_per_source: 8        # stops one busy source drowning out the rest
   max_age_days: 14         # drop anything older than this

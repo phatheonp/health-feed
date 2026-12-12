@@ -2,7 +2,8 @@ name: Build health feed
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    # :07 and :37 past the hour; GitHub skips more runs at :00 and :30
+    - cron: "7,37 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
